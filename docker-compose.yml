@@ -1,0 +1,14 @@
+services:
+  landing:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    expose:
+      - "80"
+    networks:
+      - nexus_network_prod
+
+networks:
+  nexus_network_prod:
+    external: true
